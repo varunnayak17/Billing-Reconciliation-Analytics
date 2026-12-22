@@ -1,0 +1,13 @@
+invoice-audit-dashboard/
+├── sample_bills/               # Drop 20-25 CSV/Excel invoices here
+├── src/
+│   ├── ingest.py               # Reads folder & tags source filenames
+│   ├── validator.py            # Runs math, date, duplicate & null checks
+│   ├── fixer.py                # Applies approved fixes & logs changes
+│   ├── aggregator.py           # Builds Weekly & Monthly KPIs + WoW/MoM %
+│   └── exporter.py             # Generates multi-tab Excel report
+├── templates/
+│   ├── index.html              # Upload folder + Issue Preview + Fix button
+│   └── dashboard.html          # Weekly/Monthly tables + Growth charts
+├── app.py                      # Flask routes connecting the workflow
+└── database.db                 # SQLite store for cleaned bills & audit log
